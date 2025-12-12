@@ -1,0 +1,134 @@
+-----------------------------------------------------------------------
+
+1. Linear Regression
+Predict numbers using a line.
+
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Example: Predict house price based on size
+X = np.array([[500], [800], [1000], [1200], [1500]])   # house size
+y = np.array([100, 150, 180, 200, 250])                # price in $1000s
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Predicted price for 1100 sq ft:", model.predict([[1100]])[0])
+
+-----------------------------------------------------------------------
+
+2. Logistic Regression
+Predict Yes/No.
+
+from sklearn.linear_model import LogisticRegression
+import numpy as np
+
+# Example: Spam prediction (1 = spam, 0 = not spam)
+X = np.array([[0.1], [0.4], [0.8], [0.9], [0.2]])   # spam score
+y = np.array([0, 0, 1, 1, 0])
+
+model = LogisticRegression()
+model.fit(X, y)
+
+print("Is Score 0.7 spam?", model.predict([[0.7]])[0])
+print("Probability:", model.predict_proba([[0.7]]))
+
+-----------------------------------------------------------------------
+
+3. Decision Tree
+Yes/No questions to decide.
+
+from sklearn.tree import DecisionTreeClassifier
+
+# Example: Tumor classification
+X = [[4, 2], [6, 3], [7, 4], [3, 2], [8, 3]]  # size, texture
+y = [0, 1, 1, 0, 1]                           # 1 = cancer
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+print("Prediction for tumor(size=5, texture=3):", model.predict([[5, 3]])[0])
+
+-----------------------------------------------------------------------
+
+4. Random Forest
+Many trees are voting together.
+
+from sklearn.ensemble import RandomForestClassifier
+
+# Example: Loan approval
+X = [[30, 700], [45, 650], [25, 720], [35, 600]]  # age, credit score
+y = [1, 0, 1, 0]                                   # approved or not
+
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X, y)
+
+print("Loan approval for age=40, score=680:", model.predict([[40, 680]])[0])
+
+-----------------------------------------------------------------------
+
+5. Support Vector Machine (SVM)
+Draws the best boundary line.
+
+from sklearn.svm import SVC
+
+# Example: Cat vs Dog (simplified features)
+X = [[1,2], [2,3], [3,3], [6,5], [7,8], [8,7]]   # height, weight
+y = [0, 0, 0, 1, 1, 1]                           # 0 = cat, 1 = dog
+
+model = SVC(kernel='linear')
+model.fit(X, y)
+
+print("Prediction for animal(4,4):", model.predict([[4, 4]])[0])
+
+-----------------------------------------------------------------------
+
+6. K-Nearest Neighbors (KNN)
+Looks at the closest neighbors.
+
+from sklearn.neighbors import KNeighborsClassifier
+
+# Example: Food preference based on neighbors
+X = [[1], [2], [3], [7], [8], [9]]    # taste score
+y = ['Veg', 'Veg', 'Veg', 'Non-Veg', 'Non-Veg', 'Non-Veg']
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X, y)
+
+print("Your food preference (~4):", model.predict([[4]])[0])
+
+-----------------------------------------------------------------------
+
+7. Gradient Boosting (XGBoost style)
+Fixing mistakes step by step.
+
+from sklearn.ensemble import GradientBoostingRegressor
+
+# Example: Predict student marks
+X = [[1], [2], [3], [4], [5]]     # study hours
+y = [50, 55, 65, 70, 80]
+
+model = GradientBoostingRegressor()
+model.fit(X, y)
+
+print("Predicted marks for 4 hours study:", model.predict([[4]])[0])
+
+-----------------------------------------------------------------------
+
+8. Neural Network
+Layers of neurons learning patterns.
+
+from sklearn.neural_network import MLPClassifier
+
+# Example: Face detection (dummy features)
+X = [[0.1,0.2], [0.2,0.3], [0.9,0.8], [0.8,0.9]]
+y = [0, 0, 1, 1]     # 1 = face
+
+model = MLPClassifier(hidden_layer_sizes=(5,5), max_iter=1000)
+model.fit(X, y)
+
+print("Prediction for new image:", model.predict([[0.85, 0.88]])[0])
+
+-----------------------------------------------------------------------
+
+
